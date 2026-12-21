@@ -66,6 +66,12 @@ npm run dev
 npm run build
 ```
 
+### Deploy to Render (1-Click Blueprint)
+PlaceTrack ships with [`render.yaml`](render.yaml) so Express serves both `/api/*` and the production `dist/` SPA from a single Node Web Service:
+1. Push to GitHub and open **Render Dashboard → New + → Blueprint** (or **New Web Service**).
+2. Connect this repository (`render.yaml` sets `buildCommand: npm install --include=dev && npm run build`, `startCommand: npm start`, and `healthCheckPath: /api/health`).
+3. Optional: add `GEMINI_API_KEY` in Render Environment Variables to enable live Gemini 3.8 Flash (otherwise the built-in heuristic fallback runs automatically).
+
 ---
 
 ## Architecture Overview

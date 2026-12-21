@@ -73,6 +73,19 @@ app.get('/api/events', (_req, res) => {
   res.json({ events: eventLog });
 });
 
+// Serve built Vite SPA in production (e.g. Render)
+const distDir = path.resolve(process.cwd(), 'dist');
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) {
+      next();
+      return;
+    }
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
-  console.log(`PlaceTrack API listening on http://localhost:${PORT}`);
+  console.log(`PlaceTrack server listening on http://localhost:${PORT}`);
 });

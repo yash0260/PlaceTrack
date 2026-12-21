@@ -5,6 +5,7 @@
   "description": "PlaceTrack — AI-powered job & campus placement tracker for students",
   "scripts": {
     "dev": "concurrently \"npm:server\" \"npm:client\"",
+    "start": "tsx server/index.ts",
     "client": "vite",
     "server": "tsx server/index.ts",
     "build": "tsc --noEmit && vite build",
@@ -25,6 +26,7 @@
     "react-router-dom": "^7.14.1",
     "recharts": "^3.8.1",
     "tailwind-merge": "^3.5.0",
+    "tsx": "^4.21.0",
     "zustand": "^5.0.12"
   },
   "devDependencies": {
@@ -38,7 +40,6 @@
     "playwright-core": "^1.66.0",
     "postcss": "^8.5.10",
     "tailwindcss": "^3.4.19",
-    "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "vite": "^8.0.1"
   }
